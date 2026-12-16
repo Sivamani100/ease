@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 48" width="160" height="48">
+  <defs>
+    <linearGradient id="easeGrad2" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%"   stop-color="#7C9CFF"/>
+      <stop offset="100%" stop-color="#5EE1C0"/>
+    </linearGradient>
+  </defs>
+  <!-- Mark -->
+  <rect width="48" height="48" rx="8" ry="8" fill="#0B0D10"/>
+  <path
+    d="M12 14 L24 14 M12 23.5 C12 23.5 28 21 28 24 C28 27 12 24.5 12 24.5 M12 33 L30 33 M12 14 C12 14 12 33 12 33"
+    stroke="url(#easeGrad2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Wordmark -->
+  <text x="58" y="30" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="20" letter-spacing="0.12em" fill="#E6E9EF">EASE</text>
+</svg>

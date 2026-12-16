@@ -1,0 +1,13 @@
+.wrap  { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.input {
+  width: 100%; padding: 6px 10px;
+  font-family: var(--ease-font-ui); font-size: 13px;
+  color: var(--ease-text-1); background: var(--ease-bg-0);
+  border: 1px solid var(--ease-border); border-radius: var(--ease-radius-sm);
+  outline: none; transition: border-color var(--ease-transition);
+}
+.input:focus-visible   { border-color: var(--ease-accent); outline: 2px solid var(--ease-accent); outline-offset: 2px; }
+.input::placeholder    { color: var(--ease-text-3); }
+.errored .input        { border-color: var(--ease-danger); }
+.error { font-size: 11px; color: var(--ease-danger); }
+.affix { color: var(--ease-text-3); font-size: 13px; }

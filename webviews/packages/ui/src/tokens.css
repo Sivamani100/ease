@@ -1,0 +1,53 @@
+/* EASE design tokens — imported by every component */
+:root,
+.ease-dark {
+  --ease-bg-0:          #0B0D10;
+  --ease-bg-1:          #11141A;
+  --ease-bg-2:          #171B22;
+  --ease-bg-3:          #1E232C;
+  --ease-border:        #262C36;
+  --ease-border-strong: #323A47;
+  --ease-text-1:        #E6E9EF;
+  --ease-text-2:        #A3ABB8;
+  --ease-text-3:        #6B7280;
+  --ease-accent:        #6C8CFF;
+  --ease-accent-hover:  #839DFF;
+  --ease-accent-soft:   rgba(108,140,255,.14);
+  --ease-success:       #4ADE80;
+  --ease-warning:       #F5B94A;
+  --ease-danger:        #F26D6D;
+  --ease-info:          #60A5FA;
+
+  --ease-radius-sm:     8px;
+  --ease-radius-md:     12px;
+  --ease-radius-pill:   999px;
+
+  --ease-font-ui:       'Inter', system-ui, sans-serif;
+  --ease-font-code:     'JetBrains Mono', 'Cascadia Code', monospace;
+
+  --ease-transition:    120ms ease-out;
+}
+
+.ease-light {
+  --ease-bg-0:          #F6F7F9;
+  --ease-bg-1:          #FFFFFF;
+  --ease-bg-2:          #F0F2F5;
+  --ease-bg-3:          #E8EBF0;
+  --ease-border:        #DDE1E8;
+  --ease-border-strong: #C4CAD4;
+  --ease-text-1:        #14171C;
+  --ease-text-2:        #4B5563;
+  --ease-text-3:        #8A93A0;
+  --ease-accent:        #4F6FFF;
+  --ease-accent-hover:  #6080FF;
+  --ease-accent-soft:   rgba(79,111,255,.12);
+  --ease-success:       #16A34A;
+  --ease-warning:       #D97706;
+  --ease-danger:        #DC2626;
+  --ease-info:          #2563EB;
+}
+
+/* VS Code variable bridge — webviews inherit the host theme */
+@media (prefers-color-scheme: light) {
+  :root { --ease-bg-0: var(--vscode-sideBar-background, #F6F7F9); }
+}

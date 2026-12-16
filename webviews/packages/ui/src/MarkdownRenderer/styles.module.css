@@ -1,0 +1,21 @@
+.md { color: var(--ease-text-1); font-family: var(--ease-font-ui); font-size: 13px; line-height: 1.6; }
+.md h1 { font-size: 1.5em; margin: .8em 0 .4em; border-bottom: 1px solid var(--ease-border); }
+.md h2 { font-size: 1.25em; margin: .8em 0 .4em; }
+.md h3 { font-size: 1.1em; margin: .6em 0 .3em; }
+.md h4 { font-size: 1em; margin: .4em 0 .2em; }
+.md p  { margin: .5em 0; }
+.md li { margin: .2em 0 .2em 1.2em; }
+.md .ease-done { color: var(--ease-success); }
+.md .ease-inprogress { color: var(--ease-accent); }
+.md .ease-fail { color: var(--ease-danger); }
+.md pre { background: var(--ease-bg-0); border: 1px solid var(--ease-border); border-radius: var(--ease-radius-sm); padding: 10px 12px; overflow-x: auto; margin: .6em 0; }
+.md code { font-family: var(--ease-font-code); font-size: 12px; }
+.md .ease-inline { background: var(--ease-bg-3); padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+.md strong { font-weight: 600; }
+.md a { color: var(--ease-accent); text-decoration: none; }
+.md a:hover { text-decoration: underline; }
+.md table { border-collapse: collapse; width: 100%; margin: .6em 0; font-size: 12px; }
+.md th, .md td { border: 1px solid var(--ease-border); padding: 4px 8px; }
+.md th { background: var(--ease-bg-3); font-weight: 600; }
+.streaming::after { content: '▌'; color: var(--ease-accent); animation: blink .7s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }

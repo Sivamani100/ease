@@ -1,0 +1,19 @@
+.timeline { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.item { background: var(--ease-bg-2); border-radius: 6px; overflow: hidden; }
+.header {
+  width: 100%; display: flex; align-items: center; gap: 6px;
+  padding: 5px 8px; background: none; border: none; cursor: pointer;
+  color: var(--ease-text-2); font-size: 12px; font-family: var(--ease-font-ui); text-align: left;
+  transition: background var(--ease-transition);
+}
+.header:hover { background: var(--ease-bg-3); color: var(--ease-text-1); }
+.header:focus-visible { outline: 2px solid var(--ease-accent); outline-offset: 1px; }
+.icon    { width: 14px; text-align: center; flex-shrink: 0; color: var(--ease-text-3); }
+.summary { flex: 1; }
+.statusIcon { flex-shrink: 0; font-size: 11px; }
+.caret   { flex-shrink: 0; font-size: 10px; color: var(--ease-text-3); }
+.detail  { padding: 6px 10px 8px 28px; font-size: 11px; color: var(--ease-text-3); font-family: var(--ease-font-code); overflow-x: auto; }
+.done   .statusIcon { color: var(--ease-success); }
+.failed .statusIcon { color: var(--ease-danger); }
+.running .statusIcon { color: var(--ease-accent); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

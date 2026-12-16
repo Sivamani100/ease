@@ -12,12 +12,12 @@ Phases run strictly in order; each depends on the previous.
 
 _Requirements: 1_
 
-- [ ] 1.1 Run machine audit: OS version, RAM, GPU name + VRAM, free disk, and installed versions of Git, Node, pnpm, Python, VS Build Tools, Inno Setup, Ollama. Record exact versions in STATUS.md.
-- [ ] 1.2 Create the full repository directory tree: vscode/, patches/, packages/ease-core/, extensions/ease-agent|ease-theme|ease-setup/, webviews/packages/@ease/ui|agent-panel|manager|setup-wizard|settings/, assets/brand/, assets/fonts/, installer/, scripts/, tests/unit|integration|e2e/, docs/. Add .gitkeep to empty dirs.
-- [ ] 1.3 Write HUMAN_TODO.md listing every missing prerequisite with exact install commands, including: `winget install --id Microsoft.VisualStudio.BuildTools -e --source winget --override "--add Microsoft.VisualStudio.Component.Windows11SDK.26100 --add Microsoft.VisualStudio.Workload.VCTools --add Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre --add Microsoft.VisualStudio.Component.VC.ATL.Spectre --add Microsoft.VisualStudio.Component.VC.ATLMFC.Spectre"`, plus Git.Git, Python.Python.3.11, JRSoftware.InnoSetup, Ollama.Ollama, nvm-windows + node from .nvmrc, `npm install -g pnpm`.
-- [ ] 1.4 Write docs/UI_SPEC.md describing every layout region, spacing grid, typography scale, and interaction model from design sections 4 and 7.
-- [ ] 1.5 Write PLAN.md (14-phase checklist with status column and dates), STATUS.md (every acceptance criterion from requirements.md, all marked NOT DONE), CHANGELOG.md skeleton.
-- [ ] 1.6 Initialize git repo and make the initial commit containing the skeleton and all planning docs.
+- [x] 1.1 Run machine audit: OS version, RAM, GPU name + VRAM, free disk, and installed versions of Git, Node, pnpm, Python, VS Build Tools, Inno Setup, Ollama. Record exact versions in STATUS.md.
+- [x] 1.2 Create the full repository directory tree: vscode/, patches/, packages/ease-core/, extensions/ease-agent|ease-theme|ease-setup/, webviews/packages/@ease/ui|agent-panel|manager|setup-wizard|settings/, assets/brand/, assets/fonts/, installer/, scripts/, tests/unit|integration|e2e/, docs/. Add .gitkeep to empty dirs.
+- [x] 1.3 Write HUMAN_TODO.md listing every missing prerequisite with exact install commands, including: `winget install --id Microsoft.VisualStudio.BuildTools -e --source winget --override "--add Microsoft.VisualStudio.Component.Windows11SDK.26100 --add Microsoft.VisualStudio.Workload.VCTools --add Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre --add Microsoft.VisualStudio.Component.VC.ATL.Spectre --add Microsoft.VisualStudio.Component.VC.ATLMFC.Spectre"`, plus Git.Git, Python.Python.3.11, JRSoftware.InnoSetup, Ollama.Ollama, nvm-windows + node from .nvmrc, `npm install -g pnpm`.
+- [x] 1.4 Write docs/UI_SPEC.md describing every layout region, spacing grid, typography scale, and interaction model from design sections 4 and 7.
+- [x] 1.5 Write PLAN.md (14-phase checklist with status column and dates), STATUS.md (every acceptance criterion from requirements.md, all marked NOT DONE), CHANGELOG.md skeleton.
+- [x] 1.6 Initialize git repo and make the initial commit containing the skeleton and all planning docs.
 
 _Acceptance: PLAN.md, STATUS.md, HUMAN_TODO.md, docs/UI_SPEC.md exist and are non-empty; `git log` shows one commit; STATUS.md lists all 14 phases._
 

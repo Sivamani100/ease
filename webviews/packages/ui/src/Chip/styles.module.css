@@ -1,0 +1,13 @@
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: var(--ease-radius-pill);
+  background: var(--ease-accent-soft); color: var(--ease-accent);
+  font-size: 11px; font-family: var(--ease-font-ui); cursor: default;
+}
+.chip[role="button"] { cursor: pointer; }
+.chip[role="button"]:hover { background: var(--ease-bg-3); }
+.icon { font-size: 10px; }
+.label { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.remove { background: none; border: none; cursor: pointer; padding: 0 2px; color: inherit; opacity: .7; font-size: 10px; }
+.remove:hover { opacity: 1; }
+.remove:focus-visible { outline: 2px solid var(--ease-accent); border-radius: 2px; }

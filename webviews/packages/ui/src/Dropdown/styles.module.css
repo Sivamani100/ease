@@ -1,0 +1,14 @@
+.root { position: relative; display: inline-flex; }
+.trigger { background: none; border: none; cursor: pointer; color: inherit; }
+.trigger:focus-visible { outline: 2px solid var(--ease-accent); border-radius: 4px; }
+.menu {
+  position: absolute; top: calc(100% + 4px); left: 0; min-width: 180px; max-width: 320px; z-index: 9000;
+  background: var(--ease-bg-3); border: 1px solid var(--ease-border); border-radius: var(--ease-radius-sm);
+  box-shadow: 0 8px 24px rgba(0,0,0,.3); overflow: hidden;
+}
+.search { width: 100%; padding: 7px 10px; background: var(--ease-bg-2); border: none; border-bottom: 1px solid var(--ease-border); color: var(--ease-text-1); font-size: 12px; outline: none; }
+.list   { list-style: none; padding: 4px; margin: 0; max-height: 260px; overflow-y: auto; }
+.item   { padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 13px; color: var(--ease-text-1); }
+.focused  { background: var(--ease-accent-soft); color: var(--ease-accent); }
+.disabled { opacity: .45; cursor: not-allowed; }
+.empty  { padding: 8px 10px; color: var(--ease-text-3); font-size: 12px; }

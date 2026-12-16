@@ -1,0 +1,28 @@
+{
+  "generated": "2026-12-16T14:39:03.321Z",
+  "files": {
+    "pngs": [
+      "png/16.png",
+      "png/24.png",
+      "png/32.png",
+      "png/48.png",
+      "png/64.png",
+      "png/128.png",
+      "png/256.png",
+      "png/512.png",
+      "png/1024.png"
+    ],
+    "ico": "EASE.ico",
+    "installerBanr": "inno-banner.png",
+    "installerSmall": "inno-small.png",
+    "favicon": [
+      "favicon-16.png",
+      "favicon-32.png"
+    ],
+    "social": "social.svg",
+    "wordmark": "logo-wordmark.svg",
+    "markSvg": "logo-mark.svg",
+    "monochrome": "logo-monochrome.svg",
+    "lightBg": "logo-light-bg.svg"
+  }
+}

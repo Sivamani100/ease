@@ -1,0 +1,16 @@
+.stack { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column-reverse; gap: 8px; }
+.toast {
+  display: flex; align-items: center; gap: 10px; min-width: 220px; max-width: 400px;
+  padding: 10px 14px; border-radius: var(--ease-radius-sm);
+  background: var(--ease-bg-3); border: 1px solid var(--ease-border);
+  color: var(--ease-text-1); font-size: 13px; font-family: var(--ease-font-ui);
+  animation: slideIn .15s ease-out;
+}
+@keyframes slideIn { from { opacity:0; transform:translateY(10px); } }
+.msg    { flex: 1; }
+.close  { background: none; border: none; cursor: pointer; color: var(--ease-text-3); padding: 0 2px; }
+.close:hover { color: var(--ease-text-1); }
+.info    { border-color: var(--ease-info); }
+.success { border-color: var(--ease-success); }
+.warning { border-color: var(--ease-warning); }
+.danger  { border-color: var(--ease-danger); }

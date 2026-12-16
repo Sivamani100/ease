@@ -1,0 +1,12 @@
+.host { position: relative; display: inline-flex; }
+.tip {
+  position: absolute; z-index: 9999; white-space: nowrap;
+  padding: 4px 8px; border-radius: 6px;
+  background: var(--ease-bg-3); border: 1px solid var(--ease-border);
+  color: var(--ease-text-1); font-size: 11px; font-family: var(--ease-font-ui);
+  pointer-events: none;
+}
+.top    { bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); }
+.bottom { top:    calc(100% + 6px); left: 50%; transform: translateX(-50%); }
+.left   { right:  calc(100% + 6px); top: 50%;  transform: translateY(-50%); }
+.right  { left:   calc(100% + 6px); top: 50%;  transform: translateY(-50%); }

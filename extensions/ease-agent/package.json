@@ -1,0 +1,62 @@
+{
+  "name": "ease-agent",
+  "displayName": "EASE Agent",
+  "description": "Local-AI agent panel, inline AI, and status bar items for EASE IDE",
+  "version": "0.1.0",
+  "publisher": "ease",
+  "engines": { "vscode": "^1.150.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "workbench.view.extension.ease-agent": [
+        {
+          "type": "webview",
+          "id": "ease.agentPanel",
+          "name": "EASE Agent",
+          "retainContextWhenHidden": true
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "ease-agent", "title": "EASE", "icon": "$(ease-icon)" }
+      ]
+    },
+    "commands": [
+      { "command": "ease.newConversation",    "title": "EASE: New Conversation" },
+      { "command": "ease.addToChat",          "title": "EASE: Add to Chat",          "keybinding": "ctrl+l" },
+      { "command": "ease.inlineCommand",      "title": "EASE: Inline Command",       "keybinding": "ctrl+i" },
+      { "command": "ease.toggleManager",      "title": "EASE: Toggle Manager Window","keybinding": "ctrl+e" },
+      { "command": "ease.toggleAutocomplete", "title": "EASE: Toggle Autocomplete" }
+    ],
+    "keybindings": [
+      { "command": "ease.addToChat",     "key": "ctrl+l", "when": "editorFocus" },
+      { "command": "ease.inlineCommand", "key": "ctrl+i", "when": "editorFocus || terminalFocus" },
+      { "command": "ease.toggleManager", "key": "ctrl+e" }
+    ],
+    "configuration": {
+      "title": "EASE Agent",
+      "properties": {
+        "ease.agent.model":                { "type": "string",  "default": "qwen2.5-coder:7b", "description": "Default agent model" },
+        "ease.agent.autocompleteModel":    { "type": "string",  "default": "qwen2.5-coder:1.5b" },
+        "ease.agent.reviewPolicy":         { "type": "string",  "default": "agent-decides", "enum": ["always-proceed","request-review","agent-decides"] },
+        "ease.agent.terminalPolicy":       { "type": "string",  "default": "auto",           "enum": ["request","auto","turbo"] },
+        "ease.agent.maxConcurrent":        { "type": "number",  "default": 1 },
+        "ease.agent.numCtx":               { "type": "number",  "default": 8192 },
+        "ease.agent.autocompleteEnabled":  { "type": "boolean", "default": true },
+        "ease.agent.ollamaUrl":            { "type": "string",  "default": "http://127.0.0.1:11434" }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint":  "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/vscode":  "^1.150.0",
+    "@types/node":    "^22.0.0",
+    "typescript":     "^5.7.2"
+  }
+}

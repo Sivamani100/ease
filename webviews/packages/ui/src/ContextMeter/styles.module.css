@@ -1,0 +1,10 @@
+.meter { display: flex; align-items: center; gap: 6px; }
+.bar { flex: 1; height: 3px; background: var(--ease-bg-3); border-radius: 2px; overflow: hidden; }
+.fill { height: 100%; border-radius: 2px; transition: width .2s ease; }
+.low    { background: var(--ease-info); }
+.mid    { background: var(--ease-warning); }
+.high   { background: var(--ease-danger); }
+.label  { font-size: 11px; color: var(--ease-text-3); white-space: nowrap; }
+.compact { cursor: pointer; color: var(--ease-accent); font-size: 11px; background: none; border: none; padding: 0; }
+.compact:hover { text-decoration: underline; }
+.compact:focus-visible { outline: 2px solid var(--ease-accent); border-radius: 2px; }

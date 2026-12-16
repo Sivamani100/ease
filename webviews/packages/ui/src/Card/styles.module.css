@@ -1,0 +1,12 @@
+.card {
+  background: var(--ease-bg-3); border: 1px solid var(--ease-border);
+  border-radius: var(--ease-radius-md); overflow: hidden;
+}
+.clickable { cursor: pointer; transition: border-color var(--ease-transition); }
+.clickable:hover { border-color: var(--ease-border-strong); }
+.clickable:focus-visible { outline: 2px solid var(--ease-accent); outline-offset: 2px; }
+.header { padding: 10px 14px; border-bottom: 1px solid var(--ease-border); font-size: 12px; font-weight: 500; color: var(--ease-text-2); }
+.body   { padding: 12px 14px; }
+.footer { padding: 8px 14px; border-top: 1px solid var(--ease-border); font-size: 11px; color: var(--ease-text-3); }
+.artifact { border-left: 2px solid var(--ease-accent); }
+.step     { background: var(--ease-bg-2); }
