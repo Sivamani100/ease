@@ -1,0 +1,585 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`@ease/ui component snapshots > renders Button in all variants > danger 1`] = `
+<button
+  aria-busy="false"
+  class="_btn_544a72 _danger_544a72 _md_544a72"
+>
+  <span>
+    Save
+  </span>
+</button>
+`;
+
+exports[`@ease/ui component snapshots > renders Button in all variants > ghost 1`] = `
+<button
+  aria-busy="false"
+  class="_btn_544a72 _ghost_544a72 _md_544a72"
+>
+  <span>
+    Save
+  </span>
+</button>
+`;
+
+exports[`@ease/ui component snapshots > renders Button in all variants > primary 1`] = `
+<button
+  aria-busy="false"
+  class="_btn_544a72 _primary_544a72 _md_544a72"
+>
+  <span>
+    Save
+  </span>
+</button>
+`;
+
+exports[`@ease/ui component snapshots > renders Button in all variants > secondary 1`] = `
+<button
+  aria-busy="false"
+  class="_btn_544a72 _secondary_544a72 _md_544a72"
+>
+  <span>
+    Save
+  </span>
+</button>
+`;
+
+exports[`@ease/ui component snapshots > renders Card variants with header and footer 1`] = `
+<div
+  class="_card_f88d4d _artifact_f88d4d"
+>
+  <div
+    class="_header_f88d4d"
+  >
+    <span>
+      task.md
+    </span>
+  </div>
+  <div
+    class="_body_f88d4d"
+  >
+    Body
+  </div>
+  <div
+    class="_footer_f88d4d"
+  >
+    <span>
+      v3
+    </span>
+  </div>
+</div>
+`;
+
+exports[`@ease/ui component snapshots > renders Chip with type icon and remove control 1`] = `
+<span
+  class="_chip_5646c6"
+>
+  <span
+    aria-hidden="true"
+    class="_icon_5646c6"
+  >
+    📄
+  </span>
+  <span
+    class="_label_5646c6"
+  >
+    src/app.ts:42
+  </span>
+  <button
+    aria-label="Remove src/app.ts:42"
+    class="_remove_5646c6"
+  >
+    ✕
+  </button>
+</span>
+`;
+
+exports[`@ease/ui component snapshots > renders CommentThread with pending comment 1`] = `
+<div
+  aria-label="Artifact comments"
+  class="_thread_1e9d0b"
+>
+  <ul
+    class="_list_1e9d0b"
+  >
+    <li
+      class="_item_1e9d0b"
+    >
+      <span
+        class="_anchor_1e9d0b"
+        title="Anchored text"
+      >
+        Add validation
+      </span>
+      <p
+        class="_text_1e9d0b"
+      >
+        also handle empty
+      </p>
+      <button
+        aria-label="Delete comment"
+        class="_del_1e9d0b"
+      >
+        Remove
+      </button>
+    </li>
+  </ul>
+  <div
+    class="_actions_1e9d0b"
+  >
+    <button
+      class="_submit_1e9d0b"
+    >
+      Submit 
+      1
+       comment
+    </button>
+    <button
+      class="_approve_1e9d0b"
+    >
+      Approve / Proceed
+    </button>
+    <div
+      class="_rejectRow_1e9d0b"
+    >
+      <textarea
+        class="_rejectNote_1e9d0b"
+        placeholder="Rejection note (optional)"
+        rows="1"
+      />
+      <button
+        class="_reject_1e9d0b"
+      >
+        Reject
+      </button>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`@ease/ui component snapshots > renders ContextMenu host 1`] = `
+<div
+  class="_host_4c8053"
+>
+  <span>
+    target
+  </span>
+</div>
+`;
+
+exports[`@ease/ui component snapshots > renders ContextMeter states and Compact action > high 1`] = `
+<div
+  class="_meter_6d74cf"
+  title="7,000 / 8,192 tokens"
+>
+  <div
+    class="_bar_6d74cf"
+  >
+    <div
+      class="_fill_6d74cf _high_6d74cf"
+      style="width: 85%;"
+    />
+  </div>
+  <span
+    class="_label_6d74cf"
+  >
+    85
+    %
+  </span>
+  <button
+    aria-label="Compact conversation"
+    class="_compact_6d74cf"
+  >
+    Compact
+  </button>
+</div>
+`;
+
+exports[`@ease/ui component snapshots > renders ContextMeter states and Compact action > low 1`] = `
+<div
+  class="_meter_6d74cf"
+  title="2,000 / 8,192 tokens"
+>
+  <div
+    class="_bar_6d74cf"
+  >
+    <div
+      class="_fill_6d74cf _low_6d74cf"
+      style="width: 24%;"
+    />
+  </div>
+  <span
+    class="_label_6d74cf"
+  >
+    24
+    %
+  </span>
+</div>
+`;
+
+exports[`@ease/ui component snapshots > renders Dropdown trigger and items when opened 1`] = `
+<div
+  class="_root_d0ae7a"
+>
+  <button
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    class="_trigger_d0ae7a"
+  >
+    <span>
+      Mode
+    </span>
+  </button>
+</div>
+`;
+
+exports[`@ease/ui component snapshots > renders InlineDiffCard with Accept/Reject 1`] = `
+<div
+  aria-label="Diff for src/a.ts"
+  class="_card_a3a897"
+  role="group"
+>
+  <div
+    class="_header_a3a897"
+  >
+    <span
+      class="_path_a3a897"
+    >
+      src/a.ts
+    </span>
+    <span
+      class="_stats_a3a897"
+    >
+      <span
+        class="_add_a3a897"
+      >
+        +
+        3
+      </span>
+      <span
+        class="_rem_a3a897"
+      >
+        -
+        1
+      </span>
+    </span>
+  </div>
+  <pre
+    class="_diff_a3a897"
+  >
+    <div
+      class="_line_a3a897 _context_a3a897"
+    >
+      <span
+        class="_gutter_a3a897"
+      >
+         
+      </span>
+      <code>
+        const a = 1;
+      </code>
+    </div>
+    <div
+      class="_line_a3a897 _add_a3a897"
+    >
+      <span
+        class="_gutter_a3a897"
+      >
+        +
+      </span>
+      <code>
+        const b = 2;
+      </code>
+    </div>
+    <div
+      class="_line_a3a897 _remove_a3a897"
+    >
+      <span
+        class="_gutter_a3a897"
+      >
+        -
+      </span>
+      <code>
+        const c = 3;
+      </code>
+    </div>
+  </pre>
+  <div
+    class="_actions_a3a897"
+  >
+    <button
+      aria-label="Accept change"
+      class="_accept_a3a897"
+    >
+      Accept
+    </button>
+    <button
+      aria-label="Reject change"
+      class="_reject_a3a897"
+    >
+      Reject
+    </button>
+  </div>
+</div>
+`;
+
+exports[`@ease/ui component snapshots > renders Input with error and Textarea auto-grow 1`] = `
+<div
+  class="_wrap_90348b _errored_90348b"
+>
+  <input
+    aria-invalid="true"
+    class="_input_90348b"
+    placeholder="Search…"
+  />
+  <span
+    class="_error_90348b"
+    role="alert"
+  >
+    required
+  </span>
+</div>
+`;
+
+exports[`@ease/ui component snapshots > renders Input with error and Textarea auto-grow 2`] = `
+<textarea
+  class="_textarea_168e21"
+  placeholder="Ask anything…"
+  rows="1"
+  style="height: 0px;"
+/>
+`;
+
+exports[`@ease/ui component snapshots > renders MarkdownRenderer with code, list, and streaming state > static 1`] = `
+<div
+  class="_md_9d9cf1"
+>
+  <div>
+    <h1>
+      Plan
+    </h1>
+    
+
+    <li
+      class="ease-done"
+    >
+      ✓ research
+    </li>
+    
+
+    <li
+      class="ease-todo"
+    >
+      ○ edit
+    </li>
+    <p />
+    <p />
+    <pre
+      class="ease-code"
+      data-lang="ts"
+    >
+      <code>
+        const x: number = 1;
+
+      </code>
+    </pre>
+  </div>
+</div>
+`;
+
+exports[`@ease/ui component snapshots > renders MarkdownRenderer with code, list, and streaming state > streaming 1`] = `
+<div
+  class="_md_9d9cf1 _streaming_9d9cf1"
+>
+  <div>
+    <h1>
+      Plan
+    </h1>
+    
+
+    <li
+      class="ease-done"
+    >
+      ✓ research
+    </li>
+    
+
+    <li
+      class="ease-todo"
+    >
+      ○ edit
+    </li>
+    <p />
+    <p />
+    <pre
+      class="ease-code"
+      data-lang="ts"
+    >
+      <code>
+        const x: number = 1;
+
+      </code>
+    </pre>
+  </div>
+</div>
+`;
+
+exports[`@ease/ui component snapshots > renders Modal with title and footer 1`] = `null`;
+
+exports[`@ease/ui component snapshots > renders Pill with status dot variants > green 1`] = `
+<button
+  class="_pill_9197cf"
+  type="button"
+>
+  <span
+    aria-hidden="true"
+    class="_dot_9197cf _green_9197cf"
+  />
+  <span>
+    qwen2.5-coder:7b
+  </span>
+</button>
+`;
+
+exports[`@ease/ui component snapshots > renders Pill with status dot variants > grey 1`] = `
+<button
+  class="_pill_9197cf"
+  type="button"
+>
+  <span
+    aria-hidden="true"
+    class="_dot_9197cf _grey_9197cf"
+  />
+  <span>
+    qwen2.5-coder:7b
+  </span>
+</button>
+`;
+
+exports[`@ease/ui component snapshots > renders Pill with status dot variants > red 1`] = `
+<button
+  class="_pill_9197cf"
+  type="button"
+>
+  <span
+    aria-hidden="true"
+    class="_dot_9197cf _red_9197cf"
+  />
+  <span>
+    qwen2.5-coder:7b
+  </span>
+</button>
+`;
+
+exports[`@ease/ui component snapshots > renders Skeleton and ProgressBar 1`] = `
+<span
+  aria-hidden="true"
+  class="_skel_0da569"
+  style="width: 80px; height: 12px;"
+/>
+`;
+
+exports[`@ease/ui component snapshots > renders Skeleton and ProgressBar 2`] = `
+<div
+  class="_root_c3959d"
+>
+  <div
+    class="_label_c3959d"
+  >
+    <span>
+      Downloading
+    </span>
+    <span>
+      64
+      %
+    </span>
+  </div>
+  <div
+    aria-valuemax="100"
+    aria-valuemin="0"
+    aria-valuenow="64"
+    class="_wrap_c3959d"
+    role="progressbar"
+  >
+    <div
+      class="_bar_c3959d"
+      style="width: 64%;"
+    />
+  </div>
+</div>
+`;
+
+exports[`@ease/ui component snapshots > renders Timeline with a done step 1`] = `
+<ol
+  class="_timeline_061c13"
+>
+  <li
+    class="_item_061c13 _done_061c13"
+  >
+    <button
+      aria-expanded="false"
+      class="_header_061c13"
+    >
+      <span
+        aria-hidden="true"
+        class="_icon_061c13"
+      >
+        🔍
+      </span>
+      <span
+        class="_summary_061c13"
+      >
+        Searched codebase
+      </span>
+      <span
+        aria-label="done"
+        class="_statusIcon_061c13 _done_061c13"
+      >
+        ✓
+      </span>
+      <span
+        aria-hidden="true"
+        class="_caret_061c13"
+      >
+        ▸
+      </span>
+    </button>
+  </li>
+</ol>
+`;
+
+exports[`@ease/ui component snapshots > renders Toast item and stack portal 1`] = `
+<div
+  aria-live="polite"
+  class="_toast_4f9a8d _success_4f9a8d"
+  role="status"
+>
+  <span
+    class="_msg_4f9a8d"
+  >
+    Model loaded
+  </span>
+  <button
+    aria-label="Dismiss"
+    class="_close_4f9a8d"
+  >
+    ✕
+  </button>
+</div>
+`;
+
+exports[`@ease/ui component snapshots > renders Toast item and stack portal 2`] = `
+<span>
+  host
+</span>
+`;
+
+exports[`@ease/ui component snapshots > renders Tooltip host with tip content 1`] = `
+<span
+  class="_host_9ff497"
+>
+  <span>
+    meter
+  </span>
+</span>
+`;

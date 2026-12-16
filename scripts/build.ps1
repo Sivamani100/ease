@@ -30,7 +30,7 @@ Write-Host '[EASE Build] Rebranding product.json...'
 # --- Dependency install ---
 if (-not $SkipInstall) {
   Write-Host '[EASE Build] Installing vscode dependencies (this takes several minutes)...'
-  $env:PATH = "$n24;$env:PATH"
+  $env:PATH = "$env:TEMP\ease-bin;$n24;$env:PATH"
   $ngp = Join-Path $n24 'node_modules\npm\node_modules\node-gyp\bin\node-gyp.js'
   $env:npm_config_node_gyp = $ngp
   & (Join-Path $n24 'node.exe') $pnpm install --frozen-lockfile --fetch-timeout 600000 --prefix $vscode
@@ -41,7 +41,7 @@ if (-not $SkipInstall) {
 if (-not $SkipGulp) {
   Write-Host '[EASE Build] Running gulp win32 packaging (30-90 min)...'
   Set-Location $vscode
-  $env:PATH = "$n24;$env:PATH"
+  $env:PATH = "$env:TEMP\ease-bin;$n24;$env:PATH"
   & (Join-Path $n24 'node.exe') (Join-Path $n24 'node_modules\npm\bin\npm-cli.js') run gulp -- vscode-win32-x64
   if ($LASTEXITCODE -ne 0) { throw 'gulp packaging failed' }
   Set-Location $root

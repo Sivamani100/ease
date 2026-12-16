@@ -19,3 +19,7 @@
 - Added packaging support files: LICENSE.txt, docs/AFTER_INSTALL.txt, ThirdPartyNotices.txt.
 - Remote origin set to https://github.com/Sivamani100/ease.git and main pushed.
 - Started the vscode/ `pnpm install --frozen-lockfile` under Node 24 + pnpm 12 with node-gyp env wired; monitoring for native module completion ahead of gulp packaging and Inno installer build.
+
+- Added jsdom-backed Vitest snapshot suite for @ease/ui (tests/components.test.tsx): 16/16 pass, 26 snapshots written — Phase 2/12 component acceptance evidence closed.
+- Inno installer assets hardened: real AppId GUID (B9B6EEDF-D193-4F7F-A732-0EC4E656AA6A), BMP wizard images generated from brand PNGs, .iss updated to reference them.
+- Diagnosed native build blocker end-to-end: node-gyp selected VS 18 Insiders lacking Spectre (MSB8040); launched VS Installer modify on Community 2022 adding VC.Runtimes/ATL/ATLMFC Spectre components; downloads of the full Spectre VSIX set confirmed in dd_setup log. Next: rerun vscode pnpm install with GYP_MSVS_VERSION=2022 once installs complete.
