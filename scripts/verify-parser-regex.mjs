@@ -1,0 +1,10 @@
+const OPEN = '<' + 'tool_call>';
+const CLOSE = '</' + 'tool_call>';
+const esc = (s) => s.replace(/[<>/]/g, (c) => '\\' + c);
+const re = new RegExp(esc(OPEN) + '([\\s\\S]*?)' + esc(CLOSE), 'g');
+const payload = JSON.stringify({ name: 'x', arguments: { a: 1 } });
+const text = `intro ${OPEN}${payload}${CLOSE} tail`;
+console.log('matches:', (text.match(re) || []).length);
+console.log('regex source:', re.source);
+const m = re.exec(text);
+console.log('captured:', m && m[1]);

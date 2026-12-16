@@ -6,7 +6,7 @@ Product: EASE — "Code with ease." Windows-native, agent-first IDE forked from 
 
 | Phase | Scope | Status | Date |
 |---|---|---|---|
-| 0 | Machine audit, repo skeleton, planning docs, initial commit | IN PROGRESS | 2026-12-16 |
+| 0 | Machine audit, repo skeleton, planning docs, initial commit | DONE | 2026-12-16 |
 | 1 | Fork tag 1.150.0, product.json rebrand, Open VSX, patches, build | NOT STARTED | — |
 | 2 | EASE Dark/Light themes, fonts, layout defaults, @ease/ui (20 components), status items | NOT STARTED | — |
 | 3 | OllamaProvider, OpenAICompatProvider, ModelRegistry, HardwareDetector, Setup Wizard | NOT STARTED | — |

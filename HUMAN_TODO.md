@@ -40,9 +40,19 @@ If you prefer to augment the existing VS 2022 Community install instead of Build
 
 Verify: `gyp info find VS` inside any failing vscode native build log prints an installation containing `Spectre`.
 
-## 4. Keep Node at the version pinned by the fork (informational)
+## 4. Switch Node to the fork's pinned version (blocks Phase 1 dependency install evidence)
 
-Node v22.15.0 is installed via nvm4w and satisfies the >=22 prerequisite. After the Phase 1 clone, confirm `.nvmrc` in `vscode/` matches; if it pins a different 22.x, run `nvm install <version>; nvm use <version>`.
+Why: `vscode/.nvmrc` pins Node 24.22.3; the machine currently runs v22.15.0 via nvm4w. Dependency install and native builds must use the pinned runtime.
+
+Steps:
+```
+nvm install 24.22.3
+nvm use 24.22.3
+node -v   # must print v24.22.3
+npm install -g pnpm@12.16.0
+pnpm -v   # must print 12.16.0
+```
+Verified blocker evidence (2026-12-16): `pnpm install` inside `vscode/` fails with `Unknown file extension ".ts" for build/npm/pnpm/nativeBuildEnv.ts` under Node 22.15.0 + pnpm 10.33.2, because `packageManager` pins `pnpm@12.16.0` and `.pnpmfile.mjs` imports TypeScript hooks that only load under the pinned Node 24 runtime.
 
 ## 5. Optional later: code-signing certificate (Phase 12 polish)
 

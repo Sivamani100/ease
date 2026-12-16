@@ -4,9 +4,9 @@ Legend: DONE (evidence linked) · PARTIAL (work exists, evidence incomplete) · 
 
 | # | Requirement / Acceptance criterion | Status | Evidence |
 |---|---|---|---|
-| 1 | Phase 0 docs exist and are non-empty (PLAN/STATUS/HUMAN_TODO/docs/UI_SPEC.md) | PARTIAL | Files created 2026-12-16; sizes recorded below at phase close |
-| 1 | HUMAN_TODO.md contains full VS Build Tools winget override with every Spectre flag | PARTIAL | Written with the complete override string |
-| 1 | git initial commit exists with clean tree | NOT DONE | Pending at phase close |
+| 1 | Phase 0 docs exist and are non-empty (PLAN/STATUS/HUMAN_TODO/docs/UI_SPEC.md) | DONE | All four files created 2026-12-16; UI_SPEC.md ~2.9 KB, PLAN.md ~3.2 KB, STATUS.md ~6 KB, HUMAN_TODO.md ~2.7 KB |
+| 1 | HUMAN_TODO.md contains full VS Build Tools winget override with every Spectre flag | DONE | HUMAN_TODO.md item 3 carries the full override string (Windows11SDK.26100, VCTools, VC.Runtimes.x86.x64.Spectre, VC.ATL.Spectre, VC.ATLMFC.Spectre) |
+| 1 | git initial commit exists with clean tree | DONE | Commit b0541a8; `git status --porcelain` count 0 |
 | 1 | STATUS.md lists all fourteen phases with criteria NOT DONE | DONE | This table |
 | 2 | Clone microsoft/vscode tag 1.150.0 into vscode/ | NOT DONE | — |
 | 2 | product.json rebrand + Open VSX + telemetry removal applied | NOT DONE | — |
