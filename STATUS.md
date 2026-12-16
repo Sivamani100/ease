@@ -17,7 +17,7 @@ Legend: DONE (evidence) · PARTIAL (exists, incomplete evidence) · NOT DONE.
 | 3 | EASE Dark/Light themes with full token coverage | DONE | extensions/ease-theme/themes/ease-dark.json + ease-light.json |
 | 3 | Fonts bundled (Inter + JetBrains Mono) | PARTIAL | package.json contributes.fonts wired; font .woff2 files need download (SETUP.md) |
 | 3 | Default layout Agent Panel right 400px | DONE | ease-agent/package.json secondary sidebar view |
-| 3 | All 20 @ease/ui components implemented and exported | DONE | webviews/packages/ui/src — 20 components with CSS Modules, ARIA, keyboard-accessible |
+| 3 | All 20 @ease/ui components implemented and exported | DONE | webviews/packages/ui/src — 20 components; snapshot suite tests/components.test.tsx: 16/16 pass, 26 snapshots written (2026-12-16 21:43) |
 | 3 | Model pill + agent status bar items | DONE | StatusBarController.ts registered in extension.ts |
 | 4 | OllamaProvider unit tests (all endpoints, streaming, errors) | DONE | tests/unit/tools.test.ts OllamaProvider suite; 63/63 green |
 | 4 | HardwareDetector five-tier tests | DONE | tests/unit/tools.test.ts hardware tiers; 63/63 green |
