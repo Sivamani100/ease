@@ -1,0 +1,10 @@
+Welcome to EASE — Code with ease.
+
+Everything runs on your computer. EASE performs no telemetry, crash reporting, or background updates.
+
+Next steps:
+1. Complete the Setup Wizard (hardware check, connect Ollama, download models).
+2. Open a project folder and press Ctrl+L in the editor to add code to the Agent Panel.
+3. Press Ctrl+E to open the Manager window and supervise multiple conversations.
+
+EASE does not auto-update. Check https://github.com/Sivamani100/ease/releases for new versions.

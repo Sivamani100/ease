@@ -6,9 +6,9 @@ import type {
 interface FetchLike { (url: string, init?: RequestInit): Promise<Response> }
 
 export interface OllamaOptions {
-  baseUrl?: string;
-  fetchImpl?: FetchLike;
-  keepAlive?: string;
+  baseUrl?: string | undefined;
+  fetchImpl?: FetchLike | undefined;
+  keepAlive?: string | undefined;
 }
 
 /** Parses <PRE>…<SUF>…<MID> style text is not needed here; this provider speaks JSON APIs. */

@@ -14,7 +14,7 @@ export interface PlanningLoopOptions {
   tools: ToolSpec[];
   nativeTools: boolean;
   reviewPolicy: ReviewPolicy;
-  numCtx?: number;
+  numCtx?: number | undefined;
 }
 
 /**
@@ -23,6 +23,10 @@ export interface PlanningLoopOptions {
  * walkthrough artifact on completion.
  */
 export class PlanningLoop {
+  private activeLoop: AgentLoop | undefined;
+
+  stop(): void { this.activeLoop?.stop(); }
+
   constructor(
     private readonly opts: PlanningLoopOptions,
     private readonly toolset: Toolset,
@@ -50,6 +54,7 @@ export class PlanningLoop {
       { ...this.opts, systemPrompt: this.opts.systemPrompt },
       this.toolset, this.store, this.events
     );
+    this.activeLoop = inner;
     await inner.run(this.planDirective(task));
     // The review gate is enforced host-side: after the plan artifact lands, pause.
     const artifacts = this.store.listArtifacts(this.opts.conversation.id);

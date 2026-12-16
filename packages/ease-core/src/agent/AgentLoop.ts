@@ -23,8 +23,8 @@ export interface AgentLoopOptions {
   systemPrompt: string;
   tools: ToolSpec[];
   nativeTools: boolean;
-  numCtx?: number;
-  maxIterations?: number;
+  numCtx?: number | undefined;
+  maxIterations?: number | undefined;
 }
 
 /** Streaming agent loop with permission-gated tool execution and text fallback. */

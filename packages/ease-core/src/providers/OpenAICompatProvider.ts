@@ -6,9 +6,9 @@ import type {
 interface FetchLike { (url: string, init?: RequestInit): Promise<Response> }
 
 export interface OpenAICompatOptions {
-  baseUrl?: string;      // e.g. http://127.0.0.1:1234/v1
-  providerId?: string;   // 'lmstudio' | 'llamacpp' | custom
-  fetchImpl?: FetchLike;
+  baseUrl?: string | undefined;      // e.g. http://127.0.0.1:1234/v1
+  providerId?: string | undefined;   // 'lmstudio' | 'llamacpp' | custom
+  fetchImpl?: FetchLike | undefined;
 }
 
 /** OpenAI-compatible local endpoints (LM Studio, llama.cpp server). */

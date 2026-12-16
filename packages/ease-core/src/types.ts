@@ -3,7 +3,7 @@ export type Role = 'system' | 'user' | 'assistant' | 'tool';
 export interface ChatMessage {
   role: Role;
   content: string;
-  images?: string[];
+  images?: string[] | undefined;
   toolCallId?: string;
   toolCalls?: ToolCall[];
 }
@@ -32,7 +32,7 @@ export interface ChatChunk {
 export interface ChatRequest {
   model: string;
   messages: ChatMessage[];
-  tools?: ToolSpec[];
+  tools?: ToolSpec[] | undefined;
   numCtx: number;
   keepAlive?: string;
   temperature?: number;
@@ -40,8 +40,8 @@ export interface ChatRequest {
 
 export interface PullProgress {
   status: string;
-  totalBytes?: number;
-  receivedBytes?: number;
+  totalBytes?: number | undefined;
+  receivedBytes?: number | undefined;
   done: boolean;
 }
 
@@ -49,13 +49,13 @@ export interface ModelDetails {
   contextLength: number;
   capabilities: string[];
   parameterSize: string;
-  quantization?: string;
+  quantization?: string | undefined;
 }
 
 export interface RunningModel {
   name: string;
-  expiresAt?: string;
-  sizeVram?: number;
+  expiresAt?: string | undefined;
+  sizeVram?: number | undefined;
 }
 
 export type Badge = 'tools' | 'vision' | 'thinking' | 'limited';
@@ -105,9 +105,9 @@ export interface StepRecord {
   messageId: string;
   type: StepType;
   summary: string;
-  detail?: string;
+  detail?: string | undefined;
   status: 'running' | 'done' | 'failed';
-  durationMs?: number;
+  durationMs?: number | undefined;
 }
 
 export interface ConversationRecord {
@@ -170,6 +170,6 @@ export interface KnowledgeRow {
   id: string;
   key: string;
   value: string;
-  embedding?: number[];
+  embedding?: number[] | undefined;
   createdAt: number;
 }

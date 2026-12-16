@@ -38,14 +38,14 @@ export interface StoreDriver {
 }
 
 class MemoryTables {
-  readonly conversations = new Map<string, ConversationRecord>();
+  conversations = new Map<string, ConversationRecord>();
   readonly messages: MessageRecord[] = [];
   readonly steps: StepRecord[] = [];
-  readonly artifacts = new Map<string, ArtifactRecord>();
+  artifacts = new Map<string, ArtifactRecord>();
   readonly comments: ArtifactCommentRecord[] = [];
   readonly checkpoints: CheckpointRow[] = [];
   readonly approvals: ApprovalRow[] = [];
-  readonly knowledge = new Map<string, KnowledgeRow>();
+  knowledge = new Map<string, KnowledgeRow>();
 }
 
 export class InMemoryStore implements StoreDriver {

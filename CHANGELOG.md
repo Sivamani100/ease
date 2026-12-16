@@ -7,3 +7,15 @@
 - Created repository skeleton: vscode/, patches/, packages/ease-core (src trees for agent, context, tools, permissions, providers, hardware, store, scheduler, index, rules, workflows, skills, knowledge, mcp, ipc; prompts; tests), extensions/{ease-agent,ease-theme,ease-setup}, webviews/packages/{ui,agent-panel,manager,setup-wizard,settings}, assets/{brand,fonts}, installer/, scripts/, tests/{unit,integration,e2e}, docs/{screens,brand}, reference/screens.
 - Wrote PLAN.md (phase checklist + audit), STATUS.md (requirement table with blocked-on-human register), HUMAN_TODO.md (Inno Setup, Ollama + model pulls, VS Spectre libs, node pin note, signing later), docs/UI_SPEC.md (layout regions/spacing/interactions), CHANGELOG.md.
 - Initialized git repository with the Phase 0 commit.
+
+
+## 2026-12-16 (evening) — strict-clean build, toolchain completion, exe milestone start
+
+- Activated Node 24.22.3 globally via `nvm use`; verified pnpm 12.16.0 runs under it.
+- Installed Inno Setup 6.7.3 and Visual Studio 2022 Build Tools with the full Spectre override via winget (both reported Successfully installed), clearing the two hard toolchain blockers.
+- Fixed every strict TypeScript error in packages/ease-core (exactOptionalPropertyTypes unions across types/providers/IPC/host/loops, HostBridge import relocation, WorkspaceIndex.ensureReady, KnowledgeStore embedding extraction, JsonRpcServer local request path, PlanningLoop active-loop stop, CLI rewritten against host.rpc.request). `npx tsc -p tsconfig.json` is clean; `dist/cli.js` emitted.
+- Re-ran the suite after fixes: 63/63 pass (unit + property + integration).
+- @ease/ui vite build succeeded (dist/index.js 20.42 kB, index.css 16.12 kB).
+- Added packaging support files: LICENSE.txt, docs/AFTER_INSTALL.txt, ThirdPartyNotices.txt.
+- Remote origin set to https://github.com/Sivamani100/ease.git and main pushed.
+- Started the vscode/ `pnpm install --frozen-lockfile` under Node 24 + pnpm 12 with node-gyp env wired; monitoring for native module completion ahead of gulp packaging and Inno installer build.

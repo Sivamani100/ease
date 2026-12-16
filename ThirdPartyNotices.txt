@@ -1,0 +1,44 @@
+THIRD-PARTY NOTICES FOR EASE
+
+EASE incorporates material from the projects listed below. The upstream license
+texts are reproduced or referenced here as required.
+
+1) Visual Studio Code — Code-OSS
+   Source:   https://github.com/microsoft/vscode (tag 1.150.0)
+   License:  MIT — https://github.com/microsoft/vscode/blob/main/LICENSE.txt
+   Use:      Source base for the EASE workbench. EASE is built from source with
+             its own product.json and original branding; no Microsoft binaries,
+             branding, marketplace, telemetry, or update endpoints are used.
+
+2) Inter (UI typeface)
+   Source:   https://github.com/rsms/inter
+   License:  SIL Open Font License 1.1 — OFL.txt in the Inter distribution.
+   Use:      Bundled UI font.
+
+3) JetBrains Mono (code typeface)
+   Source:   https://github.com/JetBrains/JetBrainsMono
+   License:  SIL Open Font License 1.1 — OFL.txt in the JetBrains Mono distribution.
+   Use:      Bundled code font.
+
+4) Codicons
+   Source:   https://github.com/microsoft/vscode-codicons
+   License:  MIT.
+   Use:      IDE chrome icons.
+
+5) Lucide
+   Source:   https://github.com/lucide-icons/lucide
+   License:  ISC.
+   Use:      EASE-specific UI icons (agent, plan, task, browser, inbox).
+
+6) Open VSX registry
+   Source:   https://open-vsx.org
+   License:  Eclipse Public License 2.0 (registry service).
+   Use:      Extension gallery endpoint (open-vsx.org/vscode/gallery).
+
+7) Node.js ecosystem packages
+   Bundled npm dependencies carry their own licenses (MIT/ISC/BSD/Apache-2.0
+   as declared per package). The complete machine-generated dependency license
+   inventory is appended to this file by scripts/build.ps1 using
+   license-checker at packaging time.
+
+This notice is part of the EASE distribution and must be retained in copies.

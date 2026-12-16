@@ -18,19 +18,20 @@ import { loadRules, renderRules } from '../rules/RuleLoader.js';
 import { discoverSkills, renderSkillIndex } from '../skills/SkillLoader.js';
 import { BrowserSession } from '../tools/browser/BrowserSession.js';
 import { TOOL_SPECS } from '../tools/toolset.js';
-import type { ChatMessage, ConversationRecord, HostBridge, PermissionContext, Provider } from '../types.js';
+import type { ChatMessage, ConversationRecord, PermissionContext, Provider } from '../types.js';
+import type { HostBridge } from '../tools/adapters.js';
 
 export interface HostConfig {
   workspaceRoot: string;
-  ollamaUrl?: string;
-  openAiCompatUrl?: string;
-  model?: string;
-  numCtx?: number;
-  nativeTools?: boolean;
-  reviewPolicy?: ReviewPolicy;
-  terminalPolicy?: PermissionContext['terminalPolicy'];
-  maxConcurrent?: number;
-  globalDir?: string;
+  ollamaUrl?: string | undefined;
+  openAiCompatUrl?: string | undefined;
+  model?: string | undefined;
+  numCtx?: number | undefined;
+  nativeTools?: boolean | undefined;
+  reviewPolicy?: ReviewPolicy | undefined;
+  terminalPolicy?: PermissionContext['terminalPolicy'] | undefined;
+  maxConcurrent?: number | undefined;
+  globalDir?: string | undefined;
 }
 
 /** Wires every subsystem and serves JSON-RPC over stdio. Crash-restartable. */
@@ -64,7 +65,7 @@ export class HostServer {
 
   async start(): Promise<void> {
     this.store = await openStore();
-    const ollama = new OllamaProvider({ baseUrl: this.cfg.ollamaUrl });
+    const ollama = new OllamaProvider({ baseUrl: this.cfg.ollamaUrl ?? 'http://127.0.0.1:11434' });
     this.registry.add(ollama);
     if (this.cfg.openAiCompatUrl) this.registry.add(new OpenAICompatProvider({ baseUrl: this.cfg.openAiCompatUrl }));
     this.scheduler.onEvent((e) => {
@@ -75,30 +76,30 @@ export class HostServer {
     const embedProvider = ollama;
 
     const bridge: HostBridge = {
-      requestApproval: async (req) => {
+      requestApproval: async (req: { tool: string; args: Record<string, unknown> }) => {
         this.rpc.notify('agent.approval', { ...req });
         return true; // Supervisor overrides via approval.respond in the wired extension host.
       },
-      askUser: async (q) => { this.rpc.notify('agent.approval', { tool: 'ask_user', args: { question: q } }); return 'pending user answer (extension bridge)'; },
-      notify: async (m) => { this.rpc.notify('agent.chunk', { text: `\n[notice] ${m}\n` }); return 'notified'; },
-      saveKnowledge: async (k, v) => {
+      askUser: async (q: string) => { this.rpc.notify('agent.approval', { tool: 'ask_user', args: { question: q } }); return 'pending user answer (extension bridge)'; },
+      notify: async (m: string) => { this.rpc.notify('agent.chunk', { text: `\n[notice] ${m}\n` }); return 'notified'; },
+      saveKnowledge: async (k: string, v: string) => {
         const ks = new KnowledgeStore(this.store, { embed: async (inputs) => embedProvider.embed({ model: 'nomic-embed-text', input: inputs }) });
         await ks.save(k, v);
         return `knowledge saved: ${k}`;
       },
-      loadSkill: async (name) => {
+      loadSkill: async (name: string) => {
         const skills = discoverSkills(this.cfg.workspaceRoot);
         const body = skills.find((s) => s.name === name);
         return body ? readFileSync(join(this.cfg.workspaceRoot, '.ease', 'skills', name, 'SKILL.md'), 'utf8') : `skill not found: ${name}`;
       },
-      browserTool: async (name, args) => this.runBrowserTool(name, args),
+      browserTool: async (name: string, args: Record<string, unknown>) => this.runBrowserTool(name, args),
       mcpTool: async () => 'mcp servers are configured from Settings; none registered in this host session'
     };
 
     const semanticIndex = new WorkspaceIndex(this.cfg.workspaceRoot, {
       embed: async (inputs) => embedProvider.embed({ model: 'nomic-embed-text', input: inputs })
     });
-    void semanticIndex.ensureReady();
+    await semanticIndex.ensureReady();
 
     this.rpc.register('conversation.list', (p) => this.store.listConversations(typeof p['workspace'] === 'string' ? p['workspace'] : undefined));
     this.rpc.register('conversation.get', (p) => {

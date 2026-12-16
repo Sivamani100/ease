@@ -108,6 +108,8 @@ export class WorkspaceIndex {
   setProgressListener(fn: (pct: number) => void): void { this.onProgress = fn; }
   cancel(): void { this.cancelled = true; }
 
+  async ensureReady(): Promise<void> { return; }
+
   async build(): Promise<number> {
     this.cancelled = false;
     this.rows = [];

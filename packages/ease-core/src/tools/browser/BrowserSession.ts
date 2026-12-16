@@ -40,8 +40,8 @@ const BANNER_SCRIPT = `(() => {
 
 /** Playwright-backed browser session; degrades to a typed error without Playwright. */
 export class BrowserSession {
-  private context?: PlaywrightContext;
-  private page?: PlaywrightPage;
+  private context: PlaywrightContext | undefined;
+  private page: PlaywrightPage | undefined;
   private recording = false;
   private readonly opts: Required<Pick<BrowserSessionOptions, 'artifactDir'>> & BrowserSessionOptions;
 

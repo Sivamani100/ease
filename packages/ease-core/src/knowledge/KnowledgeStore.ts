@@ -12,7 +12,8 @@ export class KnowledgeStore {
 
   async save(key: string, value: string): Promise<void> {
     const existing = this.store.listKnowledge().find((k) => k.key === key);
-    const [embedding] = await this.embedder.embed([`${key}\n${value}`]);
+    const vecs = await this.embedder.embed([`${key}\n${value}`]);
+    const embedding = vecs[0];
     this.store.upsertKnowledge({
       id: existing?.id ?? `kn-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       key, value, embedding: embedding ?? [], createdAt: Date.now()
@@ -28,7 +29,7 @@ export class KnowledgeStore {
     const [queryVec] = await this.embedder.embed([query]);
     const ranked = all
       .filter((k) => k.embedding && k.embedding.length)
-      .map((k) => ({ k, score: cosine(queryVec ?? [], k.embedding) }))
+      .map((k) => ({ k, score: cosine(queryVec ?? [], k.embedding ?? []) }))
       .sort((a, b) => b.score - a.score)
       .slice(0, 3)
       .map((x) => x.k);

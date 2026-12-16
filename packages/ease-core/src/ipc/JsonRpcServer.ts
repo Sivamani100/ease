@@ -5,9 +5,9 @@ export type RpcMethod = 'agent.start' | 'agent.stop' | 'agent.resume' | 'agent.r
 export type RpcNotification = 'agent.chunk' | 'agent.step' | 'agent.artifact'
   | 'agent.approval' | 'agent.done' | 'agent.error' | 'recovery.available';
 
-export interface RpcRequest { jsonrpc: '2.0'; id?: number | string; method: RpcMethod; params?: Record<string, unknown> }
+export interface RpcRequest { jsonrpc: '2.0'; id?: number | string; method: RpcMethod; params?: Record<string, unknown> | undefined }
 export interface RpcResponse { jsonrpc: '2.0'; id?: number | string; result?: unknown; error?: { code: number; message: string } }
-export interface RpcPush { jsonrpc: '2.0'; method: RpcNotification; params?: Record<string, unknown> }
+export interface RpcPush { jsonrpc: '2.0'; method: RpcNotification; params?: Record<string, unknown> | undefined }
 
 export type MethodHandler = (params: Record<string, unknown>) => Promise<unknown> | unknown;
 
@@ -27,7 +27,14 @@ export class JsonRpcServer {
 
   register(method: string, handler: MethodHandler): void { this.handlers.set(method, handler); }
 
-  notify(method: RpcNotification, params?: Record<string, unknown>): void {
+  /** Local (in-process) request path used by the CLI: invokes the handler directly. */
+  async request(method: string, params: Record<string, unknown> = {}): Promise<unknown> {
+    const handler = this.handlers.get(method);
+    if (!handler) throw new Error(`no handler for ${method}`);
+    return handler(params);
+  }
+
+  notify(method: RpcNotification, params?: Record<string, unknown> | undefined): void {
     this.writer(JSON.stringify({ jsonrpc: '2.0', method, params } satisfies RpcPush));
   }
 
